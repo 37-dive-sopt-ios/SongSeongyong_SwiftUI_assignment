@@ -165,7 +165,7 @@ struct CategoryTabView: View {
                     .tag(4)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(height: 220)
+            .frame(height: 230)
         }
         .padding(.top, 7)
         .animation(.easeInOut(duration: 0.25), value: selectedTab)
