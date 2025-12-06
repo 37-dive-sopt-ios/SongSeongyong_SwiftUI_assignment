@@ -9,14 +9,35 @@ import SwiftUI
 
 struct HomeView: View {
     var body: some View {
-        VStack {
-            HomeNavigation()
-                .padding(.top, 9)
-            
-            SearchTextField()
-                .padding(.top, 10)
-            
-            Spacer()
+        ScrollView {
+            VStack(spacing: 0) {
+                
+                    HomeNavigation()
+                        .padding(.top, 9)
+                    
+                    SearchTextField()
+                        .padding(.top, 10)
+                
+                
+                ZStack {
+                    LinearGradient(
+                        colors: [Color(.baeminWhite), Color(.gradient)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+
+                    HStack {
+                        ADView()
+                            .padding(.leading, 16)
+                            .padding(.top, 24)
+                            .padding(.bottom, 40)
+                    Spacer()
+                    }
+
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: 89, alignment: .leading)
+                    .padding(.top, 8)
+            }
         }
     }
 }
@@ -65,8 +86,19 @@ struct SearchTextField: View {
     }
 }
 
-
-
+struct ADView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(.bMart)
+            HStack(spacing: 0) {
+                Text("전상품 쿠폰팩 + 60%특가")
+                    .head_b_16()
+                    .padding(.trailing, 2)
+                Image(.chevronRight)
+            }
+        }
+    }
+}
 
 
 
