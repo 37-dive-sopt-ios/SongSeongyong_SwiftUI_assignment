@@ -33,6 +33,7 @@ extension Font {
     
     static let head_b_24: Font = .pretendard(.bold, size: 24)
     static let head_b_18: Font = .pretendard(.bold, size: 18)
+    static let head_b_16: Font = .pretendard(.bold, size: 16)
     static let title_sb_18: Font = .pretendard(.semiBold, size: 18)
     static let body_r_14: Font = .pretendard(.regular, size: 14)
     static let caption_r_10: Font = .pretendard(.regular, size: 10)
@@ -48,6 +49,11 @@ extension View {
     func head_b_18() -> some View {
         self.font(.head_b_18)
             .tracking(18 * -0.02)
+    }
+    
+    func head_b_16() -> some View {
+        self.font(.head_b_16)
+            .tracking(16 * -0.02)
     }
     
     func title_sb_18() -> some View {
