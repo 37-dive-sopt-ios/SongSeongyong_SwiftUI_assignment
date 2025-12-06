@@ -10,33 +10,49 @@ import SwiftUI
 struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
+    @State private var isLoggedIn: Bool = false
+
     
     private var isLoginEnabled: Bool {
         !email.isEmpty && !password.isEmpty
     }
     
     var body: some View {
-        VStack(spacing: 0) {
-            NavigationBar()
-                .padding(.top, 12)
-                .padding(.bottom, 36)
-            
-            EmailTextField(email: $email)
-                .padding(.bottom, 12)
-            PasswordTextField(password: $password)
-            
-            LoginButton(isEnabled: isLoginEnabled)
-                .padding(.top, 20)
-            
-            FindAccount()
-                .padding(.top, 32)
-            Spacer()
+        
+        NavigationStack {
+            VStack(spacing: 0) {
+                LoginNavigationBar()
+                    .padding(.top, 12)
+                    .padding(.bottom, 36)
+                
+                EmailTextField(email: $email)
+                    .padding(.bottom, 12)
+                PasswordTextField(password: $password)
+                
+                LoginButton(isEnabled: isLoginEnabled) {
+                    isLoggedIn = true
+                }
+                    .padding(.top, 20)
+                
+                FindAccount()
+                    .padding(.top, 32)
+                Spacer()
+            }
+            .navigationDestination(isPresented: $isLoggedIn) {
+                WelcomeView()
+        }
+            .onChange(of: isLoggedIn) { oldValue, newValue in
+                if newValue == false {
+                    email = ""
+                    password = ""
+                }
+            }
         }
     }
 }
 
 
-struct NavigationBar: View {
+struct LoginNavigationBar: View {
     var body: some View {
         Text("이메일 또는 아이디로 계속")
             .title_sb_18()
@@ -113,9 +129,10 @@ struct PasswordTextField: View {
 
 struct LoginButton: View {
     var isEnabled: Bool
+    var action: () -> Void
     
     var body: some View {
-        Button(action: {}) {
+        Button(action: action) {
             Text("로그인")
                 .head_b_18()
                 .foregroundColor(.baeminWhite)
@@ -139,14 +156,6 @@ struct FindAccount: View {
         }
     }
 }
-
-
-#Preview {
-    LoginView()
-}
-
-
-
 
 
 #Preview {
