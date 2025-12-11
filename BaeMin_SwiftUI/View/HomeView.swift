@@ -31,7 +31,7 @@ struct HomeView: View {
                             startPoint: .top,
                             endPoint: .bottom
                         )
-
+                        
                         HStack {
                             ADView()
                                 .padding(.leading, 16)
@@ -74,7 +74,6 @@ struct HomeView: View {
     }
 }
 
-
 struct HomeNavigation: View {
     @Binding var isUpScroll: Bool
     @State private var barHeight: CGFloat = 26
@@ -113,7 +112,7 @@ struct HomeNavigation: View {
 
 struct SearchTextField: View {
     @State private var search: String = ""
-
+    
     var body: some View {
         HStack {
             TextField("찾아라! 맛있는 음식과 맛집", text: $search)
@@ -122,7 +121,6 @@ struct SearchTextField: View {
                 .disableAutocorrection(true)
             
             Image(.search)
-            
         }
         .padding(.horizontal, 17)
         .frame(width: 370, height: 46)
@@ -150,6 +148,7 @@ struct ADView: View {
 struct CategoryTabView: View {
     @State private var selectedTab: Int = 0
     @Namespace private var animation
+    
     let tabs = ["음식배달", "픽업", "장보기·쇼핑", "선물하기", "혜택모아보기"]
     
     var body: some View {
@@ -180,31 +179,25 @@ struct CategoryTabView: View {
                         }
                     }
                 }
-                
                 .padding(.horizontal, 16)
-                
             }
             .clipShape(
                 .rect(
                     topLeadingRadius: 16,
                     bottomLeadingRadius: 0,
                     bottomTrailingRadius: 0,
-                    topTrailingRadius: 16))
-            
+                    topTrailingRadius: 16
+                )
+            )
             
             Divider()
             
             TabView(selection: $selectedTab) {
-                FoodDeliveryView()
-                    .tag(0)
-                PickupView()
-                    .tag(1)
-                ShoppingView()
-                    .tag(2)
-                GiftView()
-                    .tag(3)
-                BenefitView()
-                    .tag(4)
+                FoodDeliveryView().tag(0)
+                PickupView().tag(1)
+                ShoppingView().tag(2)
+                GiftView().tag(3)
+                BenefitView().tag(4)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .frame(height: 250)
@@ -286,10 +279,8 @@ struct BenefitView: View {
 }
 
 struct MartGrid: View {
-    let rows = [
-        GridItem(.fixed(74))
-    ]
-
+    let rows = [GridItem(.fixed(74))]
+    
     var body: some View {
         ScrollView(.horizontal) {
             LazyHGrid(rows: rows, spacing: 9) {
@@ -301,7 +292,8 @@ struct MartGrid: View {
                         
                         Text("이마트")
                             .caption_r_14()
-                    }           .foregroundColor(.baeminBlack)
+                    }
+                    .foregroundColor(.baeminBlack)
                 }
             }
         }
@@ -324,23 +316,17 @@ struct ColorBannerView: View {
     }
 }
 
-
 struct RankGrid: View {
-    let rows = [
-        GridItem(.fixed(280))
-    ]
-    
+    let rows = [GridItem(.fixed(280))]
     let items: [RankItem] = RankItem.sampleData
-
+    
     var body: some View {
         ZStack(alignment: .top) {
-            
             LinearGradient(
                 colors: [Color(.baeminWhite), Color(.baeminGradientPurple)],
                 startPoint: UnitPoint(x: 0.5, y: 0.3),
                 endPoint: .top
             )
-            
             
             VStack(spacing: 0) {
                 HStack {
@@ -351,7 +337,6 @@ struct RankGrid: View {
                     Image(.info)
                         .resizable()
                         .frame(width: 16, height: 16)
-
                     
                     Spacer()
                     
@@ -361,11 +346,9 @@ struct RankGrid: View {
                         .padding(.trailing, -5)
                     
                     Image(.chevronRight)
-                    
                 }
                 .padding(.top, 20)
-                .padding(.leading, 16)
-                .padding(.trailing, 16)
+                .padding(.horizontal, 16)
                 
                 ScrollView(.horizontal) {
                     LazyHGrid(rows: rows, spacing: 10) {
@@ -406,7 +389,7 @@ struct RankItemView: View {
             
             Text(item.menuName)
                 .body_r_14()
-
+            
             HStack {
                 Text(item.discountPercent)
                     .head_b_14()
@@ -430,14 +413,10 @@ struct RankItemView: View {
     }
 }
 
-
 struct RecentGrid: View {
-    let rows = [
-        GridItem(.fixed(280))
-    ]
-    
+    let rows = [GridItem(.fixed(280))]
     let items: [RecentItem] = RecentItem.sampleData
-
+    
     var body: some View {
         VStack(spacing: -20) {
             HStack {
@@ -455,11 +434,9 @@ struct RecentGrid: View {
                     .padding(.trailing, -5)
                 
                 Image(.chevronRight)
-                
             }
             .padding(.top, 20)
-            .padding(.leading, 16)
-            .padding(.trailing, 16)
+            .padding(.horizontal, 16)
             
             ScrollView(.horizontal) {
                 LazyHGrid(rows: rows, spacing: 10) {
@@ -483,7 +460,7 @@ struct RecentItemView: View {
             
             Image(.resent)
                 .padding(.top, 10)
-
+            
             HStack {
                 Text(item.storeName)
                     .head_b_14()
@@ -527,7 +504,6 @@ struct RecentItemView: View {
         .foregroundColor(.baeminBlack)
     }
 }
-
 
 #Preview {
     HomeView()
